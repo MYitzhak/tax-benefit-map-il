@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מפת הטבות מס ליישובים מוטבים - ישראל 2026</title>
+<meta name="description" content="מפה אינטראקטיבית של 491 היישובים המוטבים בישראל לשנת המס 2026. מחשבון אישי המראה כמה אפשר לחסוך בכל יישוב לפי שיעור ההטבה (7%-20%) והתקרה השנתית. נתונים מרשמיים מרשות המסים.">
+<meta name="keywords" content="הטבת מס, יישובים מוטבים, מס הכנסה, 2026, מחשבון מס, ישראל, רשות המסים, זיכוי מס">
+<meta name="author" content="Yitzhak A.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#04342C">
+<link rel="canonical" href="https://myitzhak.github.io/tax-benefit-map-il/">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="מפת הטבות מס - ישראל 2026">
+<meta property="og:title" content="מפת הטבות מס ליישובים מוטבים - ישראל 2026">
+<meta property="og:description" content="491 יישובים, שיעורי הטבה 7%-20%, חיסכון של עד 53,568₪ בשנה. מחשבון אישי - בחר/י יישוב והכנס/י משכורת.">
+<meta property="og:url" content="https://myitzhak.github.io/tax-benefit-map-il/">
+<meta property="og:image" content="https://myitzhak.github.io/tax-benefit-map-il/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מפת הטבות מס ליישובים מוטבים בישראל - 491 יישובים">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מפת הטבות מס ליישובים מוטבים - ישראל 2026">
+<meta name="twitter:description" content="491 יישובים, שיעורי הטבה 7%-20%, חיסכון של עד 53,568₪ בשנה.">
+<meta name="twitter:image" content="https://myitzhak.github.io/tax-benefit-map-il/preview.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-secondary:#f5f4ef;
+  --text:#1a1a1a;
+  --text-secondary:#666;
+  --text-tertiary:#999;
+  --border:rgba(0,0,0,0.08);
+  --accent:#04342C;
+  --accent-bg:#E1F5EE;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);direction:rtl}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:24px;font-weight:500;margin:0 0 8px}
+.subtitle{font-size:14px;color:var(--text-secondary);margin:0 0 20px}
+.intro{font-size:13px;color:var(--text-secondary);background:var(--bg-secondary);padding:10px 14px;border-radius:8px;margin-bottom:16px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:16px}
+.stat{background:var(--bg-secondary);border-radius:8px;padding:10px 14px;text-align:center}
+.stat-label{font-size:11px;color:var(--text-secondary)}
+.stat-val{font-size:18px;font-weight:500;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+@media(min-width:768px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.card-h{font-size:14px;font-weight:500;margin:0 0 12px}
+.calc-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.calc-row label{font-size:13px;color:var(--text-secondary);min-width:90px}
+.calc-row input,.calc-row select{flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;font-family:inherit;background:white}
+.calc-result{margin-top:10px;padding:12px 14px;background:var(--bg-secondary);border-radius:8px;font-size:13px}
+.calc-result.has-val{background:var(--accent-bg);color:var(--accent)}
+.calc-line{display:flex;justify-content:space-between;margin:3px 0}
+.calc-big{font-size:20px;font-weight:500;margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,0.1)}
+.top-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px}
+.top-row:last-child{border-bottom:none}
+.top-row:hover{background:var(--bg-secondary)}
+.top-num{color:var(--text-tertiary);font-size:11px;min-width:18px}
+.top-name{flex:1;margin:0 8px}
+.top-val{font-weight:500}
+.controls{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.search{flex:1;min-width:140px}
+.search input{width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;font-family:inherit;background:white}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--text-secondary);align-items:center}
+.leg-item{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;background:var(--bg-secondary);cursor:pointer;user-select:none;transition:opacity .15s}
+.leg-item.muted{opacity:.3}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.map{height:520px;border-radius:12px;border:1px solid var(--border);overflow:hidden}
+@media(max-width:480px){.map{height:420px}}
+.pop{direction:rtl;text-align:right;min-width:170px;font-family:inherit}
+.pop-name{font-size:15px;font-weight:500;margin-bottom:6px}
+.pop-r{font-size:13px;color:var(--text-secondary);margin:2px 0}
+.pop-v{color:var(--text);font-weight:500}
+.leaflet-popup-content{margin:10px 12px!important}
+.hint{font-size:11px;color:var(--text-tertiary);margin-top:8px;text-align:center}
+footer{font-size:12px;color:var(--text-tertiary);text-align:center;margin-top:30px;padding:20px 0;border-top:1px solid var(--border)}
+footer a{color:var(--text-secondary)}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>מפת הטבות מס ליישובים מוטבים בישראל</h1>
+<p class="subtitle">שנת המס 2026 · 491 יישובים · מבוסס על לוח עזר לחישוב מס הכנסה של רשות המסים</p>
+
+<div class="intro">
+<strong>הטבת מס ליישובים</strong> – לפי סעיף 11 לפקודת מס הכנסה, תושבי יישובים מוטבים זכאים לזיכוי ממס הכנסה בשיעורים שבין 7% ל-20%, על הכנסה מיגיעה אישית עד תקרה שנתית.
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-label">סה"כ יישובים</div><div class="stat-val">491</div></div>
+<div class="stat"><div class="stat-label">מוצגים</div><div class="stat-val" id="s-shown">491</div></div>
+<div class="stat"><div class="stat-label">שיעור ממוצע</div><div class="stat-val" id="s-avg">—</div></div>
+<div class="stat"><div class="stat-label">הטבה מקסימלית</div><div class="stat-val">₪53.5K</div></div>
+</div>
+
+<div class="grid">
+<section class="card" aria-labelledby="calc-h">
+<div class="card-h" id="calc-h">🧮 מחשבון הטבת מס</div>
+<div class="calc-row"><label for="salary">משכורת חודשית</label><input type="number" id="salary" placeholder="₪" min="0" step="500" value="15000" aria-label="משכורת חודשית בשקלים" /></div>
+<div class="calc-row"><label for="city">יישוב</label><select id="city" aria-label="בחר/י יישוב"><option value="">בחר/י יישוב...</option></select></div>
+<div class="calc-result" id="calc-result" role="status" aria-live="polite">בחר/י יישוב כדי לראות את החיסכון השנתי המקסימלי</div>
+</section>
+
+<section class="card" aria-labelledby="top10-h">
+<div class="card-h" id="top10-h">🏆 Top 10 חיסכון מקסימלי</div>
+<div id="top10"></div>
+</section>
+</div>
+
+<section class="card" aria-labelledby="map-h">
+<div class="card-h" id="map-h">🗺️ מפה אינטראקטיבית</div>
+<div class="controls"><div class="search"><input type="text" id="search" placeholder="חיפוש יישוב..." aria-label="חיפוש יישוב במפה" /></div></div>
+<div class="legend" id="legend" role="group" aria-label="סינון לפי שיעור הטבה"></div>
+<div class="map" id="map" role="application" aria-label="מפה אינטראקטיבית של יישובים מוטבים"></div>
+<div class="hint">לחץ על נקודה לפרטים · לחץ על הלגנדה כדי לסנן · גלגלת לזום</div>
+</section>
+
+<footer>
+נתונים: <a href="https://www.gov.il/he/pages/income-tax-monthly-deductions-booklet" target="_blank" rel="noopener noreferrer">רשות המסים - לוח עזר 2026</a>
+· מפה: OpenStreetMap · המידע למטרת מידע כללי בלבד ואינו מהווה ייעוץ מס.
+· <a href="https://github.com/MYitzhak/tax-benefit-map-il" target="_blank" rel="noopener noreferrer">קוד מקור ב-GitHub</a>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script>
+const colors={7:'#FAC775',10:'#EF9F27',12:'#BA7517',14:'#D85A30',16:'#E24B4A',18:'#A32D2D',20:'#501313'};
+const rates=[7,10,12,14,16,18,20];
+const activeRates=new Set(rates);
+const fmt=n=>'₪'+Math.round(n).toLocaleString('he-IL');
+const fmtShort=n=>n>=1000?'₪'+Math.round(n/1000)+'K':'₪'+Math.round(n);
+
+const map=L.map('map',{scrollWheelZoom:true}).setView([31.6,34.95],8);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+const markerMap={};
+
+function render(query=''){
+  layer.clearLayers();
+  Object.keys(markerMap).forEach(k=>delete markerMap[k]);
+  let shown=0,sumRate=0;
+  const q=query.trim();
+  for(const row of D){
+    const[name,rate,ceil,lat,lng]=row;
+    if(!activeRates.has(rate))continue;
+    if(q&&!name.includes(q))continue;
+    const m=L.circleMarker([lat,lng],{radius:5,fillColor:colors[rate],color:'#fff',weight:1,opacity:1,fillOpacity:0.85});
+    m.bindPopup(`<div class="pop"><div class="pop-name">${name}</div><div class="pop-r">שיעור הטבה: <span class="pop-v">${rate}%</span></div><div class="pop-r">תקרה שנתית: <span class="pop-v">${fmt(ceil)}</span></div><div class="pop-r">חיסכון מקס׳: <span class="pop-v">${fmt(ceil*rate/100)}</span></div></div>`);
+    m.bindTooltip(name,{direction:'top'});
+    layer.addLayer(m);
+    markerMap[name]=m;
+    shown++;sumRate+=rate;
+  }
+  document.getElementById('s-shown').textContent=shown.toLocaleString('he-IL');
+  document.getElementById('s-avg').textContent=shown?(sumRate/shown).toFixed(1)+'%':'—';
+}
+
+const leg=document.getElementById('legend');
+leg.innerHTML='<span style="margin-left:4px">סנן:</span>'+rates.map(r=>`<span class="leg-item" data-r="${r}"><span class="dot" style="background:${colors[r]}"></span>${r}%</span>`).join('');
+leg.querySelectorAll('.leg-item').forEach(el=>{
+  el.addEventListener('click',()=>{
+    const r=Number(el.dataset.r);
+    if(activeRates.has(r)){activeRates.delete(r);el.classList.add('muted');}
+    else{activeRates.add(r);el.classList.remove('muted');}
+    render(document.getElementById('search').value);
+  });
+});
+
+document.getElementById('search').addEventListener('input',e=>render(e.target.value));
+
+const sel=document.getElementById('city');
+const sorted=[...D].sort((a,b)=>a[0].localeCompare(b[0],'he'));
+sorted.forEach(([name])=>{
+  const opt=document.createElement('option');
+  opt.value=name;opt.textContent=name;
+  sel.appendChild(opt);
+});
+
+function calc(){
+  const salaryMonth=Number(document.getElementById('salary').value)||0;
+  const cityName=document.getElementById('city').value;
+  const resultEl=document.getElementById('calc-result');
+  if(!cityName||!salaryMonth){
+    resultEl.className='calc-result';
+    resultEl.innerHTML='בחר/י יישוב והכנס/י משכורת כדי לראות את החיסכון';
+    return;
+  }
+  const row=D.find(r=>r[0]===cityName);
+  if(!row)return;
+  const[,rate,ceil,lat,lng]=row;
+  const yearlySalary=salaryMonth*12;
+  const benefitBase=Math.min(yearlySalary,ceil);
+  const yearlySaving=benefitBase*rate/100;
+  const monthlySaving=yearlySaving/12;
+  resultEl.className='calc-result has-val';
+  resultEl.innerHTML=`<div class="calc-line"><span>שכר שנתי:</span><span>${fmt(yearlySalary)}</span></div><div class="calc-line"><span>שיעור ההטבה:</span><span>${rate}%</span></div><div class="calc-line"><span>בסיס לחישוב:</span><span>${fmt(benefitBase)}${yearlySalary>ceil?' (תקרה)':''}</span></div><div class="calc-line"><span>חיסכון חודשי:</span><span>${fmt(monthlySaving)}</span></div><div class="calc-big calc-line"><span>חיסכון שנתי:</span><span>${fmt(yearlySaving)}</span></div>`;
+  map.setView([lat,lng],11,{animate:true});
+  const m=markerMap[cityName];
+  if(m){setTimeout(()=>m.openPopup(),300);}
+}
+document.getElementById('salary').addEventListener('input',calc);
+document.getElementById('city').addEventListener('change',calc);
+
+const top10=[...D].map(r=>({name:r[0],rate:r[1],ceil:r[2],saving:r[2]*r[1]/100})).sort((a,b)=>b.saving-a.saving).slice(0,10);
+const topEl=document.getElementById('top10');
+topEl.innerHTML=top10.map((t,i)=>`<div class="top-row" data-name="${t.name}"><span class="top-num">${i+1}</span><span class="top-name">${t.name} <span style="color:var(--text-tertiary);font-size:11px">(${t.rate}%)</span></span><span class="top-val">${fmtShort(t.saving)}</span></div>`).join('');
+topEl.querySelectorAll('.top-row').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.getElementById('city').value=el.dataset.name;
+    calc();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
