@@ -64,7 +64,10 @@ def main():
     draw.rectangle([0, 0, W, 8], fill=ACCENT)
 
     # --- LEFT: real settlement coords mapped to the canvas so the dots form Israel's shape ---
-    settlements = load_settlements()
+    all_settlements = load_settlements()
+    total = len(all_settlements)
+    # Settlements without a known location have null coordinates.
+    settlements = [row for row in all_settlements if row[3] is not None]
     lats = [row[3] for row in settlements]
     lngs = [row[4] for row in settlements]
     lat_min, lat_max = min(lats), max(lats)
@@ -114,12 +117,12 @@ def main():
     draw_text_rtl(draw, (right_x, 220), "ליישובים מוטבים", f_title2, fill=TEXT)
 
     # Subtitle
-    draw_text_rtl(draw, (right_x, 310), "כל 491 היישובים · שיעורי הטבה 7%-20%", f_sub, fill=TEXT_SECONDARY)
+    draw_text_rtl(draw, (right_x, 310), f"כל {total} היישובים · שיעורי הטבה 7%-20%", f_sub, fill=TEXT_SECONDARY)
     draw_text_rtl(draw, (right_x, 348), "מחשבון חיסכון אישי לפי משכורת ויישוב", f_sub, fill=TEXT_SECONDARY)
 
     # Stats row (right-aligned)
     stats = [
-        ("491", "יישובים"),
+        (str(total), "יישובים"),
         ("20%", "שיעור מקס׳"),
         ("₪53.5K", "חיסכון שנתי"),
     ]
@@ -138,7 +141,7 @@ def main():
         cur_x -= stat_w + stat_gap
 
     # Footer (right-aligned site URL on left, source on right)
-    draw_text_rtl(draw, (right_x, 580), "מבוסס על לוח עזר של רשות המסים", f_footer, fill=TEXT_TERTIARY)
+    draw_text_rtl(draw, (right_x, 580), "מבוסס על נתוני רשות המסים", f_footer, fill=TEXT_TERTIARY)
     draw.text((60, 580), "myitzhak.github.io/tax-benefit-map-il", font=f_footer, fill=TEXT_TERTIARY)
 
     img.save(OUT, "PNG", optimize=True)

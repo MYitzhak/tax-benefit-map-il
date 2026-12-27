@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מפת הטבות מס ליישובים מוטבים - ישראל 2026</title>
-<meta name="description" content="מפה אינטראקטיבית של 491 היישובים המוטבים בישראל לשנת המס 2026. מחשבון אישי המראה כמה אפשר לחסוך בכל יישוב לפי שיעור ההטבה (7%-20%) והתקרה השנתית. נתונים מרשמיים מרשות המסים.">
+<meta name="description" content="מפה אינטראקטיבית של 554 היישובים המוטבים בישראל לשנת המס 2026. מחשבון אישי המראה כמה אפשר לחסוך בכל יישוב לפי שיעור ההטבה (7%-20%) והתקרה השנתית. נתונים מרשמיים מרשות המסים.">
 <meta name="keywords" content="הטבת מס, יישובים מוטבים, מס הכנסה, 2026, מחשבון מס, ישראל, רשות המסים, זיכוי מס">
 <meta name="author" content="Yitzhak A.">
 <meta name="robots" content="index,follow">
@@ -18,16 +18,16 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="מפת הטבות מס - ישראל 2026">
 <meta property="og:title" content="מפת הטבות מס ליישובים מוטבים - ישראל 2026">
-<meta property="og:description" content="491 יישובים, שיעורי הטבה 7%-20%, חיסכון של עד 53,568₪ בשנה. מחשבון אישי - בחר/י יישוב והכנס/י משכורת.">
+<meta property="og:description" content="554 יישובים, שיעורי הטבה 7%-20%, חיסכון של עד 53,568₪ בשנה. מחשבון אישי - בחר/י יישוב והכנס/י משכורת.">
 <meta property="og:url" content="https://myitzhak.github.io/tax-benefit-map-il/">
 <meta property="og:image" content="https://myitzhak.github.io/tax-benefit-map-il/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="מפת הטבות מס ליישובים מוטבים בישראל - 491 יישובים">
+<meta property="og:image:alt" content="מפת הטבות מס ליישובים מוטבים בישראל - 554 יישובים">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="מפת הטבות מס ליישובים מוטבים - ישראל 2026">
-<meta name="twitter:description" content="491 יישובים, שיעורי הטבה 7%-20%, חיסכון של עד 53,568₪ בשנה.">
+<meta name="twitter:description" content="554 יישובים, שיעורי הטבה 7%-20%, חיסכון של עד 53,568₪ בשנה.">
 <meta name="twitter:image" content="https://myitzhak.github.io/tax-benefit-map-il/preview.png">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
@@ -91,15 +91,16 @@ footer a{color:var(--text-secondary)}
 <body>
 <div class="container">
 <h1>מפת הטבות מס ליישובים מוטבים בישראל</h1>
-<p class="subtitle">שנת המס 2026 · 491 יישובים · מבוסס על לוח עזר לחישוב מס הכנסה של רשות המסים</p>
+<p class="subtitle">שנת המס 2026 · 554 יישובים · מבוסס על לוח העזר של רשות המסים ועל ההודעה שלה מ-2.8.2026</p>
 
+<div class="intro"><b>הנתונים מעודכנים להודעת רשות המסים מ-2 באוגוסט 2026,</b> כולל 63 היישובים באזור קו העימות המזרחי. מחנה טלי, מחנה יוכבד ומחנה יפה נמצאים במחשבון אבל לא במפה, כי לא מצאנו להם מיקום ברור.</div>
 <div class="intro">
 <strong>הטבת מס ליישובים</strong> – לפי סעיף 11 לפקודת מס הכנסה, תושבי יישובים מוטבים זכאים לזיכוי ממס הכנסה בשיעורים שבין 7% ל-20%, על הכנסה מיגיעה אישית עד תקרה שנתית.
 </div>
 
 <div class="stats">
-<div class="stat"><div class="stat-label">סה"כ יישובים</div><div class="stat-val">491</div></div>
-<div class="stat"><div class="stat-label">מוצגים</div><div class="stat-val" id="s-shown">491</div></div>
+<div class="stat"><div class="stat-label">סה"כ יישובים</div><div class="stat-val">554</div></div>
+<div class="stat"><div class="stat-label">מוצגים</div><div class="stat-val" id="s-shown">551</div></div>
 <div class="stat"><div class="stat-label">שיעור ממוצע</div><div class="stat-val" id="s-avg">—</div></div>
 <div class="stat"><div class="stat-label">הטבה מקסימלית</div><div class="stat-val">₪53.5K</div></div>
 </div>
@@ -128,7 +129,7 @@ footer a{color:var(--text-secondary)}
 
 <footer>
 נתונים: <a href="https://www.gov.il/he/pages/income-tax-monthly-deductions-booklet" target="_blank" rel="noopener noreferrer">רשות המסים - לוח עזר 2026</a>
-· מפה: OpenStreetMap · המידע למטרת מידע כללי בלבד ואינו מהווה ייעוץ מס.
+· מפה ומיקומים: © OpenStreetMap contributors · המידע למטרת מידע כללי בלבד ואינו מהווה ייעוץ מס.
 · <a href="https://github.com/MYitzhak/tax-benefit-map-il" target="_blank" rel="noopener noreferrer">קוד מקור ב-GitHub</a>
 </footer>
 </div>
@@ -156,6 +157,7 @@ function render(query=''){
     const[name,rate,ceil,lat,lng]=row;
     if(!activeRates.has(rate))continue;
     if(q&&!name.includes(q))continue;
+    if(lat===null)continue;
     const m=L.circleMarker([lat,lng],{radius:5,fillColor:colors[rate],color:'#fff',weight:1,opacity:1,fillOpacity:0.85});
     m.bindPopup(`<div class="pop"><div class="pop-name">${name}</div><div class="pop-r">שיעור הטבה: <span class="pop-v">${rate}%</span></div><div class="pop-r">תקרה שנתית: <span class="pop-v">${fmt(ceil)}</span></div><div class="pop-r">חיסכון מקס׳: <span class="pop-v">${fmt(ceil*rate/100)}</span></div></div>`);
     m.bindTooltip(name,{direction:'top'});
@@ -206,6 +208,7 @@ function calc(){
   const monthlySaving=yearlySaving/12;
   resultEl.className='calc-result has-val';
   resultEl.innerHTML=`<div class="calc-line"><span>שכר שנתי:</span><span>${fmt(yearlySalary)}</span></div><div class="calc-line"><span>שיעור ההטבה:</span><span>${rate}%</span></div><div class="calc-line"><span>בסיס לחישוב:</span><span>${fmt(benefitBase)}${yearlySalary>ceil?' (תקרה)':''}</span></div><div class="calc-line"><span>חיסכון חודשי:</span><span>${fmt(monthlySaving)}</span></div><div class="calc-big calc-line"><span>חיסכון שנתי:</span><span>${fmt(yearlySaving)}</span></div>`;
+  if(lat===null){resultEl.insertAdjacentHTML('beforeend','<div>היישוב הזה לא מוצג במפה, כי לא מצאנו לו מיקום ברור.</div>');return;}
   map.setView([lat,lng],11,{animate:true});
   const m=markerMap[cityName];
   if(m){setTimeout(()=>m.openPopup(),300);}
